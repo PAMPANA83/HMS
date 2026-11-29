@@ -1,0 +1,13 @@
+.git
+.github
+.nx
+.vs
+dist
+node_modules
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/test-output
+error.log
+apps/HSMS-be/appsettings*.json

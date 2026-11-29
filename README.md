@@ -1,5 +1,24 @@
 # HSMS
 
+## Run with Docker Compose
+
+The API uses an existing SQL Server database. Set its connection string in
+`HSMS_CONNECTION_STRING` before starting the containers; do not commit database
+credentials to the repository. API `appsettings` files are excluded from the
+Docker build context so local configuration and credentials are not copied into
+the image. Supply any additional API settings through container environment
+variables.
+
+```powershell
+$env:HSMS_CONNECTION_STRING = "Server=...;Database=...;User Id=...;Password=...;TrustServerCertificate=True"
+docker compose up --build
+```
+
+The frontend is available at <http://localhost:8081> and the API at
+<http://localhost:8080>. The frontend proxies API requests through its own
+origin. To change the frontend or API host ports, set `FRONTEND_PORT` or
+`API_PORT` before starting Compose.
+
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is almost ready ✨.

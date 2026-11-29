@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\libs\application\hSMS.Application.csproj" />
+    <ProjectReference Include="..\..\libs\application\HSMS.Application.csproj" />
     <ProjectReference Include="..\..\libs\infrastructure\HSMS.Infrastructure.csproj" />
     <ProjectReference Include="..\..\libs\contracts\HSMS.Contracts.csproj" />
   </ItemGroup>

@@ -12,5 +12,6 @@ namespace HSMS.Application.IRepositories
         Task<Usertable> CreateUserAccount(Usertable dto);
         Task<List<Usertable>> GetAllUserAccount();
         Task<Usertable> GetUserByID(int id);
+        Task<Usertable> GetUserByEmailID(string email_id);
     } 
 }

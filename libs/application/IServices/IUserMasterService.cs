@@ -15,5 +15,7 @@ namespace HSMS.Application.IServices
 
         Task<Result<string>> createUserAccount(CreateUserDto dto);
 
+        Task<Result<string>> GetUserByEmailID(string email_id);
+
     }
 }

@@ -1,6 +1,7 @@
 ﻿using HSMS.Application.IServices;
 using HSMS.Application.UoW;
 using HSMS.contracts.Dto;
+using HSMS.Domain.Domains;
 using HSMS.shared.Helpers;
 using Microsoft.Extensions.Caching.Memory;
 using System;
@@ -59,8 +60,8 @@ namespace HSMS.Application.Services
                         ErrorMessage = "Invalid credentials or account inactive."
                     };
                 }
-               // bool isPasswordValid = BCrypt.Net.BCrypt.Verify(password, _res.PasswordHash);
-                if (_res == null || !_res.IsActive )
+                bool isPasswordValid = BCrypt.Net.BCrypt.Verify(password, _res.PasswordHash);
+                if (_res == null || !_res.IsActive || !isPasswordValid)
                 {
                     return new Result<UserLoginDto>
                     {
@@ -68,7 +69,7 @@ namespace HSMS.Application.Services
                     };
                     
                 }
-                if (string.IsNullOrWhiteSpace(_res.PasswordHash) || _res.PasswordHash.Length < 60)
+                if (string.IsNullOrWhiteSpace(_res.PasswordHash) || _res.PasswordHash.Length < 60  || !isPasswordValid)
                 {
                     return new Result<UserLoginDto>
                     {
@@ -95,6 +96,52 @@ namespace HSMS.Application.Services
             catch (Exception ex)
             {
                 return new Result<UserLoginDto>
+                {
+                    ErrorMessage = ex.Message
+                };
+            }
+        }
+
+        public async Task<Result<string>> updateuserPassword(string email, string password)
+        {
+            try
+            {
+
+                var _res = await _unitOfWork.Accounts.GetUserByEmailAsync(email);
+                if (_res == null)
+                {
+                    return new Result<string>
+                    {
+                        ErrorMessage = "No User found"
+                    };
+                }
+
+                //string hashedPassword = BCrypt.Net.BCrypt.HashPassword(password, 11);
+
+                var result = new UpdateuserPassword(email, password,  DateTimeHelper.Now());
+
+                await _unitOfWork.Accounts.updateuserPassword(result);
+                var commitRes = await _unitOfWork.SaveChangesAsync();
+                if (commitRes <= 0)
+                {
+                    return new Result<string>
+                    {
+                        ErrorMessage = "please try some time"
+                    };
+                }
+                else
+                {
+                    await _unitOfWork.CommitAsync();
+                    _cache.Remove(CacheKeys.UsersList);
+                    return new Result<string>
+                    {
+                        Data = "successfully Update Password"
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new Result<string>
                 {
                     ErrorMessage = ex.Message
                 };

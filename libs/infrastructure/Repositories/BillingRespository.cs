@@ -84,7 +84,7 @@ namespace HSMS.infrastructure.Repositories
 
         public async Task<Billingtable?> GetByBillNumberAsync(string billNumber)
         {
-            var res = await _context.Billings.FirstOrDefaultAsync(b => b.BillNumber == billNumber);
+            var res = await _context.Billings.FirstOrDefaultAsync(b => b.BillNumber.ToLower() == billNumber.ToLower());
             if (res == null)
             {
                 return null;
@@ -110,18 +110,17 @@ namespace HSMS.infrastructure.Repositories
 
         public async Task<Billingtable> UpdateBillingAsync(Billingtable dto)
         {
-            BillingEntity obj = new BillingEntity();
-            obj.Id = dto.Id ?? 0;
-            obj.BillNumber = dto.BillNumber;
-            obj.PatientId = dto.PatientId;
-            obj.AppointmentId = dto.AppointmentId;
-            obj.TotalAmount = dto.TotalAmount ?? 0;
-            obj.PaidAmount = dto.PaidAmount ?? 0;
-            obj.PaymentStatus = dto.PaymentStatus;
-            obj.PaymentMethod = dto.PaymentMethod;
-            obj.CreatedAt = dto.CreatedAt;
-            obj.CreatedBy = dto.CreatedBy;
-            _context.Billings.Update(obj);
+
+            var res = await _context.Billings.FirstOrDefaultAsync(b => b.BillNumber.ToLower() == dto.BillNumber.ToLower());
+            if(res == null)
+            {
+                return null;
+            }
+            res.PaymentMethod = dto.PaymentMethod;
+            res.PaymentStatus = dto.PaymentStatus;
+            res.CreatedAt = dto.CreatedAt;
+            res.PaidAmount = dto.PaidAmount ?? 0.00m;
+            _context.Billings.Update(res);
             return dto;
         }
     }
