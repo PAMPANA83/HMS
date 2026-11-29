@@ -11,5 +11,7 @@ namespace HSMS.Application.IServices
     public interface IAccountService
     {
         Task<Result<UserLoginDto>> GetUserbyEmail(string email, string password);
+
+        Task<Result<string>> updateuserPassword(string email, string password);
     }
 }

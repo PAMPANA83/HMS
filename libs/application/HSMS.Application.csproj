@@ -9,9 +9,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\contracts\HSMS.contracts.csproj" />
+    <ProjectReference Include="..\contracts\HSMS.Contracts.csproj" />
     <ProjectReference Include="..\domain\HSMS.Domain.csproj" />
-    <ProjectReference Include="..\shared\HSMS.shared.csproj" />
+    <ProjectReference Include="..\shared\HSMS.Shared.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

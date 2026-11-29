@@ -69,6 +69,20 @@ namespace HSMS.infrastructure.Repositories
             return _res;
         }
 
+        public async Task<Usertable> GetUserByEmailID(string email_id)
+        {
+            var res = await _context.UserMasters.Where(x => x.Email == email_id).FirstOrDefaultAsync();
+            if (res == null)
+            {
+                return null;
+            }
+            var _res = new Usertable(res.Id, res.CompanyId, res.BranchId, res.DepartmentId, res.RoleId, res.EmployeeCode,
+                res.FirstName, res.LastName, res.Gender, res.DateOfBirth, res.Email, res.Phone, res.EmergencyContact,
+                res.ProfileImageUrl, res.AddressLine1, res.CityId, res.StateId, res.CountryId, res.PostalCode,
+                res.IsActive, res.JoinedDate, res.CreatedAt, res.CreatedBy, res.UpdatedAt, res.UpdatedBy, res.PasswordHash);
+            return _res;
+        }
+
         public async Task<Usertable> GetUserByID(int id)
         {
             var res = await _context.UserMasters.Where(x => x.Id == id).FirstOrDefaultAsync();

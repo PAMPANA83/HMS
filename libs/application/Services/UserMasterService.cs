@@ -223,6 +223,34 @@ namespace HSMS.Application.Services
             }
         }
 
+        public async Task<Result<string>> GetUserByEmailID(string email_id)
+        {
+            try
+            {
+                var res = await _unitOfWork.User.GetUserByEmailID(email_id);
+                if (res == null)
+                {
+                    return new Result<string>
+                    {
+                        ErrorMessage = "User not found"
+                    };
+                }
+
+                return new Result<string>
+                {
+                    Data = res.Email
+                };
+
+            }
+            catch (Exception ex)
+            {
+                return new Result<string>
+                {
+                    ErrorMessage = ex.Message
+                };
+            }
+        }
+
         public async Task<Result<UserDto>> GetUserByID(int id)
         {
             try

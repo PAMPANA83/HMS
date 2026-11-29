@@ -105,7 +105,7 @@ namespace HSMS.infrastructure.Repositories
             obj.IsActive = dto.IsActive;
             obj.CreatedAt = dto.CreatedAt;
 
-             _context.Patients.Update(obj);
+            _context.Patients.Update(obj);
 
             return dto;
         }

@@ -170,7 +170,9 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
-        policy.WithOrigins("http://hsms.runasp.net")  // Your React dev server
+        policy.WithOrigins(
+                  "http://localhost:8081",
+                  "http://hsms.runasp.net")
               .AllowAnyMethod()
               .AllowAnyHeader()
               .AllowCredentials(); // If using auth cookies/JWT

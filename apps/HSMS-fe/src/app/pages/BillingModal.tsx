@@ -23,10 +23,14 @@ export function BillingModal({ visible, onCancel, onSuccess, initialData }: Bill
 
   useEffect(() => {
     if (visible) {
+       const totalAmount = initialData?.totalAmount ?? 0;
+    const paidAmount = initialData?.paidAmount ?? 0;
+
+    const unpaidAmount =totalAmount - paidAmount;
       setFormData({
         billNumber: initialData?.billNumber ?? "",
         totalAmount: initialData?.totalAmount?.toString() ?? "",
-        paidAmount: (initialData?.paidAmount ?? initialData?.totalAmount)?.toString() ?? "",
+        paidAmount: unpaidAmount.toString() ?? "",
         paymentStatus: initialData?.paymentStatus ?? "",
         paymentMethod: initialData?.paymentMethod ?? "",
       });
@@ -41,31 +45,72 @@ export function BillingModal({ visible, onCancel, onSuccess, initialData }: Bill
     }));
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!formData.billNumber || !formData.paidAmount || !formData.paymentStatus || !formData.paymentMethod) return;
+const handleSubmit = async (
+  event: React.FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
 
-    setSubmitting(true);
-    try {
-      if (initialData?.id) {
-        const values: UpdateBillingDto = {
-          billNumber: formData.billNumber,
-          paidAmount: Number(formData.paidAmount),
-          paymentStatus: formData.paymentStatus,
-          paymentMethod: formData.paymentMethod,
-        };
-        await updateBilling(values);
-        message.success("Billing record updated successfully.");
-      } 
-      onSuccess();
-      onCancel();
-    } catch {
-      message.error("Failed to save billing record.");
-    } finally {
-      setSubmitting(false);
+  if (
+    !formData.billNumber ||
+    !formData.paidAmount ||
+    !formData.paymentMethod
+  ) {
+    return;
+  }
+
+  setSubmitting(true);
+
+  try {
+    if (initialData?.id) {
+      const totalAmount = Number(formData.totalAmount) || 0;
+
+      // Previously received payment
+      const existingPaidAmount =
+        Number(initialData.paidAmount) || 0;
+
+      // Newly received payment
+      const newPaymentAmount =
+        Number(formData.paidAmount) || 0;
+
+      // Updated cumulative payment
+      const totalPaidAmount =
+        existingPaidAmount + newPaymentAmount;
+
+      // Remaining balance
+     // const unpaidAmount = Math.max(
+     //   0,
+     ///   totalAmount - totalPaidAmount
+    ///  );
+
+      // Automatically calculate status
+      const paymentStatus =
+        totalPaidAmount >= totalAmount
+          ? "Paid"
+          : totalPaidAmount > 0
+            ? "Partial"
+            : "Pending";
+
+      const values: UpdateBillingDto = {
+        billNumber: formData.billNumber,
+        paidAmount: totalPaidAmount,
+        paymentStatus: paymentStatus,
+        paymentMethod: formData.paymentMethod,
+      };
+
+      await updateBilling(values);
+
+      message.success("Billing record updated successfully.");
     }
-  };
 
+    onSuccess();
+    onCancel();
+
+  } catch {
+    message.error("Failed to save billing record.");
+  } finally {
+    setSubmitting(false);
+  }
+};
   return (
     <Modal
       title={initialData?.id ? "Edit Billing Record" : "Create Billing Record"}

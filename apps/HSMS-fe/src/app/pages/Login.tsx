@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Button, Card, Container, Form } from "react-bootstrap";
 import "../../Login.css";
 import { UserLoginService } from "../services/UserLogin.service";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import bcrypt from "bcryptjs";
 
 type LoginData = {
@@ -93,6 +93,10 @@ const generateHash = (password: string) => {
                   required
                 />
               </Form.Group>
+
+              <div className="text-end mb-3">
+                <Link to="/forgot-password">Forgot password?</Link>
+              </div>
 
               <Button variant="primary" type="submit" className="login-submit w-100">
                 Login

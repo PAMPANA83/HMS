@@ -54,5 +54,17 @@ namespace HSMS_be.Controller
             }
             return Ok(res.Data);
         }
+
+
+        [HttpGet("GetUserByEmailId/{email_Id}")]
+        public async Task<IActionResult> GetUserByEmailIdAsync(string email_Id)
+        {
+            var res = await _services.GetUserByEmailID(email_Id);
+            if (!res.IsSuccess)
+            {
+                return BadRequest(res.ErrorMessage);
+            }
+            return Ok(res.Data);
+        }
     }
 }

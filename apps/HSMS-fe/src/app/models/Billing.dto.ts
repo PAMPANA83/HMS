@@ -23,6 +23,7 @@ export interface BillingMastersDto {
 export interface UpdateBillingDto {
   billNumber?: string;
   paidAmount?: number;
-  paymentStatus?: string;
-  paymentMethod: string;
+  paymentMethod?: string;
+  paymentStatus?: string;  
+  
 }

@@ -10,5 +10,6 @@ namespace HSMS.Application.IRepositories
     public interface IAccountRepository
     {
         Task<Usertable?> GetUserByEmailAsync(string email);
+        Task<UpdateuserPassword> updateuserPassword(UpdateuserPassword dto);
     }
 }

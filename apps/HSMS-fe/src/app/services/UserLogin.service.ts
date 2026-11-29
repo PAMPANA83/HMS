@@ -1,3 +1,4 @@
+import { responsiveArray } from "antd/es/_util/responsiveObserver";
 import { apiClient } from "../api-client";
 import{CreateUserDto} from "../models/User.dto";
 import {ApiResponse} from "../models/country.dto";
@@ -146,4 +147,41 @@ export const GetUserbyID = async (id: number): Promise<ApiResponse<null>> => {
   } catch (error: any) {
     throw new Error(error?.response?.data?.message || 'Delete failed');
   }
+};
+
+
+export const GetUserEmailbyID = async (
+  Email_id: string
+): Promise<ApiResponse<null>> => {
+  try {
+    const res = await apiClient.get(
+      `/UserMaster/GetUserByEmailId/${encodeURIComponent(Email_id)}`
+    );
+
+    return {
+      success: true,
+      message: res.data || "Email not found"
+    };
+
+  } catch (error: any) {
+    return {
+      success: false,
+      message:
+        error?.response?.data?.message || "Failed to get user email"
+    };
+  }
+};
+
+
+export const UserUpdateLoginService = {
+  updatePassword: async (email: string, password: string) => {
+    try {
+      const response = await apiClient.put(
+        `/AccountMaster/UpdatePassword/${encodeURIComponent(email)}/${encodeURIComponent(password)}?email=${encodeURIComponent(email)}`
+      );
+      return response.data;
+    } catch (error: any) {
+      throw new Error(error?.response?.data?.message || "Update password failed");
+    }
+  },
 };

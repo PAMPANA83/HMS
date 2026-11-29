@@ -17,13 +17,13 @@ namespace HSMS_be.Controller
         public AccountMasterController(IAccountService account)
         {
             _account = account;
-           
+
         }
 
         [HttpGet("Login/{userLogin}/{password}")]
         [AllowAnonymous]
         public async Task<IActionResult> Login(string userLogin, string password)
-        {          
+        {
 
             var userResult = await _account.GetUserbyEmail(userLogin, password);
             if (userResult == null || !userResult.IsSuccess || userResult.Data == null)
@@ -32,7 +32,7 @@ namespace HSMS_be.Controller
             }
 
             var user = userResult.Data;
-            return Ok(userResult); 
+            return Ok(userResult);
         }
 
         [HttpPost("logout")]
@@ -42,9 +42,21 @@ namespace HSMS_be.Controller
             var token = Request.Headers["Authorization"]
                .ToString()
                .Replace("Bearer ", "");
-            var expiry = User.FindFirst("exp")?.Value;           
+            var expiry = User.FindFirst("exp")?.Value;
 
             return Ok("Logged out successfully");
-        }       
+        }
+
+        [HttpPut("UpdatePassword/{userLogin}/{password}")]
+        [AllowAnonymous]
+        public async Task<IActionResult> UpdatePassword(string email, string password)
+        {
+            var result = await _account.updateuserPassword(email, password);
+            if (result == null || !result.IsSuccess)
+            {
+                return BadRequest(result?.ErrorMessage);
+            }
+            return Ok(result.Data);
+        }
     }
-    }
+}

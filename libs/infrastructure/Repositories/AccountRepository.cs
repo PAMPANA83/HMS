@@ -34,5 +34,21 @@ namespace HSMS.infrastructure.Repositories
                 return usertables;
             }
         }
+
+        public async Task<UpdateuserPassword> updateuserPassword(UpdateuserPassword dto)
+        {
+           var res=await _context.UserMasters.FirstOrDefaultAsync(u => u.Email.ToLower() == dto.email.ToLower());
+            if (res != null)
+            {
+                res.PasswordHash = dto.NewPassword??string.Empty;
+                _context.UserMasters.Update(res);
+                return dto;
+            }
+            else
+            {
+                return null;
+            }
+        }
     }
 }
+

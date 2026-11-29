@@ -88,6 +88,13 @@ export function Billing() {
       right: true,
       cell: (row) => `₹ ${(row.paidAmount || 0).toFixed(2)}`,
     },
+      {
+      name: "UnPaid Amount",
+      selector: (row) => row.paidAmount || 0,
+      sortable: true,
+      right: true,
+      cell: (row) => `₹ ${((row.totalAmount || 0) - (row.paidAmount || 0)).toFixed(2)}`,
+    },
     {
       name: "Payment Status",
       selector: (row) => row.paymentStatus || "N/A",
@@ -191,5 +198,6 @@ export function Billing() {
     </div>
   );
 }
+
 
 export default Billing;
