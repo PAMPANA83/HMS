@@ -41,6 +41,7 @@ namespace HSMS.infrastructure.Repositories
             if (res != null)
             {
                 res.PasswordHash = dto.NewPassword??string.Empty;
+                res.UpdatedAt = dto.CreatedAt;
                 _context.UserMasters.Update(res);
                 return dto;
             }

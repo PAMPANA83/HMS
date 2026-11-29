@@ -60,8 +60,8 @@ namespace HSMS.Application.Services
                         ErrorMessage = "Invalid credentials or account inactive."
                     };
                 }
-               // bool isPasswordValid = BCrypt.Net.BCrypt.Verify(password, _res.PasswordHash);
-                if (_res == null || !_res.IsActive )
+                bool isPasswordValid = BCrypt.Net.BCrypt.Verify(password, _res.PasswordHash);
+                if (_res == null || !_res.IsActive || !isPasswordValid)
                 {
                     return new Result<UserLoginDto>
                     {
@@ -69,7 +69,7 @@ namespace HSMS.Application.Services
                     };
                     
                 }
-                if (string.IsNullOrWhiteSpace(_res.PasswordHash) || _res.PasswordHash.Length < 60)
+                if (string.IsNullOrWhiteSpace(_res.PasswordHash) || _res.PasswordHash.Length < 60  || !isPasswordValid)
                 {
                     return new Result<UserLoginDto>
                     {
@@ -116,7 +116,9 @@ namespace HSMS.Application.Services
                     };
                 }
 
-                var result = new UpdateuserPassword(email, password);
+                //string hashedPassword = BCrypt.Net.BCrypt.HashPassword(password, 11);
+
+                var result = new UpdateuserPassword(email, password,  DateTimeHelper.Now());
 
                 await _unitOfWork.Accounts.updateuserPassword(result);
                 var commitRes = await _unitOfWork.SaveChangesAsync();

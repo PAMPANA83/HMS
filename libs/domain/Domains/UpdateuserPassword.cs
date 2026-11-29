@@ -12,10 +12,13 @@ namespace HSMS.Domain.Domains
 
         public string? NewPassword { get; set; }
 
-        public UpdateuserPassword(string? email, string? newPassword)
+        public DateTimeOffset CreatedAt { get; set; }
+
+        public UpdateuserPassword(string? emailid, string? newPasswords, DateTimeOffset createdAts)
         {
-            this.email = email;
-            this.NewPassword = newPassword;
+            email = emailid;
+            NewPassword = newPasswords;
+            CreatedAt = createdAts;
         }
     }
 }

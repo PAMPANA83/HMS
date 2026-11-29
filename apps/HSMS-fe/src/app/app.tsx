@@ -26,13 +26,15 @@ import { Appointment } from "./pages/Appointment";
 import{ ModernDashboard } from "./pages/ModernDashboard";
 import{LogoutPage} from "./pages/LogoutPage";
 import{Billing} from "./pages/Billing";
+import useDisableInspect from "./hooks/useDisableInspect";
 const { Content } = Layout;
 export const INACTIVITY_LIMIT = 2 * 60 * 1000;
 
 export function App() {
+    useDisableInspect();
   const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
-
+ 
   const [user, setUser] = useState<{
     userId:number;
     name: string;
@@ -43,6 +45,7 @@ export function App() {
   } | null>(null);
 
   useEffect(() => {
+    
     const storedUser = localStorage.getItem("user");
     const token = localStorage.getItem("token");
    

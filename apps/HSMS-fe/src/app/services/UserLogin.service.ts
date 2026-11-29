@@ -6,7 +6,7 @@ import {ApiResponse} from "../models/country.dto";
 export const UserLoginService = {
   login: async (username: string, password: string) => {
     try {
-      const response = await apiClient.get(`/AccountMaster/Login/${username}/${password}`);
+      const response = await apiClient.get(`/AccountMaster/Login/${username}/${encodeURIComponent(password)}`);
       return response.data;
     } catch {
       throw new Error("Login failed");
@@ -174,12 +174,18 @@ export const GetUserEmailbyID = async (
 
 
 export const UserUpdateLoginService = {
-  updatePassword: async (email: string, password: string) => {
+  updatePassword: async (
+    email: string,
+    password: string
+  ): Promise<ApiResponse<string>> => {
     try {
       const response = await apiClient.put(
-        `/AccountMaster/UpdatePassword/${encodeURIComponent(email)}/${encodeURIComponent(password)}?email=${encodeURIComponent(email)}`
+        `/AccountMaster/UpdatePassword/${email}/${encodeURIComponent(password)}`
       );
-      return response.data;
+      return {
+        success: true,
+        message: String(response.data ?? "Password updated successfully.")
+      };
     } catch (error: any) {
       throw new Error(error?.response?.data?.message || "Update password failed");
     }

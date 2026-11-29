@@ -96,13 +96,13 @@ const ForgotPassword: React.FC = () => {
 
     try {
       const passwordHash = bcrypt.hashSync(password, bcrypt.genSaltSync(11));
-      await UserUpdateLoginService.updatePassword(username.trim(), passwordHash);
-
+      const result = await UserUpdateLoginService.updatePassword(username.trim(), passwordHash);
+      if(result.success) {
       setVariant("success");
-      setMessage("Password reset successfully.");
+      setMessage(result.message || "Password reset successfully. You can now log in with your new password.");
       setIsValidUser(false);
       setPassword("");
-      setRePassword("");
+      setRePassword("");}
     } catch {
       setVariant("danger");
       setMessage("Unable to reset password.");
@@ -273,9 +273,7 @@ const ForgotPassword: React.FC = () => {
           </Card.Body>
         </Card>
 
-        <p className="footer-text">
-          © 2026 Your Application. All rights reserved.
-        </p>
+ 
 
       </Container>
     </div>

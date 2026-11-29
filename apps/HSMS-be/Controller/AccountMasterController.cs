@@ -47,8 +47,7 @@ namespace HSMS_be.Controller
             return Ok("Logged out successfully");
         }
 
-        [HttpPut("UpdatePassword/{userLogin}/{password}")]
-        [AllowAnonymous]
+        [HttpPut("UpdatePassword/{email}/{password}")]
         public async Task<IActionResult> UpdatePassword(string email, string password)
         {
             var result = await _account.updateuserPassword(email, password);

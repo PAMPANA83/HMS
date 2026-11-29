@@ -32,9 +32,9 @@ const Login = () => {
       return;
     }
 
-    const hashedPassword = generateHash(password);
+   // const hashedPassword = generateHash(password);
     try {
-      const response = (await UserLoginService.login(username, hashedPassword)) as LoginResponse;
+      const response = (await UserLoginService.login(username, password)) as LoginResponse;
 
       console.log(response);
       if (response?.isSuccess===true) {
